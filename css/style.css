@@ -151,6 +151,14 @@ section.gray{background:var(--bg)}
 .facts div{border:1px solid var(--line);border-radius:10px;padding:18px}
 .facts b{display:block;color:var(--ink);font-size:18px}
 
+/* 팝업 예약 페이지: 시작 영역을 흰색 대신 아래 블랙과 어울리는 톤다운 그레이로 */
+.popup{--sub:#6f757c;--line:rgba(37,39,40,.2);background:#dfe1e4}
+.popup .header.solid{background:#dfe1e4}
+.popup .page{background:linear-gradient(180deg,transparent calc(100% - 160px),rgba(37,39,40,.14))}
+.popup .facts div,.popup .stepbar,.popup .box{background:rgba(255,255,255,.5)}
+.popup .facts div{border-color:rgba(37,39,40,.14)}
+.popup .field input:not([type=checkbox]),.popup .field select{background:transparent}
+
 @media(max-width:900px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .offers{grid-template-columns:1fr}

@@ -138,6 +138,16 @@ section.gray{background:var(--bg)}
 .summary div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:13px 4px;font-size:14px}
 .summary dd{color:var(--ink);font-weight:600;text-align:right}
 
+/* photos */
+.card{overflow:hidden}
+.card .thumb{width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-30px -24px 20px}
+.family{width:100%;height:auto;border-radius:10px;margin-bottom:24px}
+.hero.photo.filled::after{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+@media(min-width:641px){.hero.photo.filled::after{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 66%,rgba(0,0,0,.72))}}
+.ad{max-width:960px;margin:36px auto 0}
+.ad video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+.ad figcaption{font-size:12px;color:#aaa;margin-top:12px}
+
 /* popup page */
 .popup-hero{background:var(--ink);color:#ddd;text-align:center;padding:80px 20px}
 .popup-hero h1,.popup-hero h2{color:#fff;font-size:clamp(30px,5vw,50px);margin:10px 0 14px}
@@ -168,6 +178,8 @@ section.gray{background:var(--bg)}
   .header nav{font-size:13px;gap:14px}
   section.block{padding:72px 0}
   .hero .wrap{padding-bottom:70px}
+  .hero.photo.filled{background-image:url("../assets/hero-mobile.jpg")!important}
+  .family{aspect-ratio:4/3;object-fit:cover}
   .hero .btns .btn{flex:1;min-width:0}
   .subnav{margin:-27px 10px 0;padding:0 8px 0 14px;font-size:13px;overflow-x:auto}
   .subnav{justify-content:space-between}

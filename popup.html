@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>[학습용 시안] 팝업 예약 · BYD 패밀리 팝업</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
+<header class="header solid">
+  <a class="logo" href="index.html"><img src="assets/byd-logo.svg" alt="BYD" width="93" height="18"></a>
+  <nav><a href="test-drive.html">시승 신청</a></nav>
+</header>
+
+<div class="popup-hero">
+  <p class="en">Behind Your Drive</p>
+  <h1>일상에 여유를 충전하다</h1>
+  <p>BYD SEALION 6 DM-i 패밀리 팝업 · 가족을 위한 새로운 선택, 직접 경험하고 여유롭게.</p>
+  <div class="btns center" style="margin-top:28px"><a class="btn white" href="#reserve">팝업 예약하기</a></div>
+</div>
+
+<section class="block gray">
+  <div class="wrap">
+    <div class="title"><h2>약 4분, 우리 가족의 체험 흐름</h2><p>맞이하고 → 안심하고 → 타 보고 → 느끼고 → 선택한다</p></div>
+    <ol class="flow">
+      <li><i>1</i><b>맞이하고</b>직원이 브로셔를 건네며 가족을 안내합니다.</li>
+      <li><i>2</i><b>안심하고</b>배터리 영상과 실물을 보고, 보증 용량 퀴즈를 풉니다.</li>
+      <li><i>3</i><b>타 보고</b>트렁크를 확인하고 ‘우리 아이 자리’에 카시트를 장착합니다.</li>
+      <li><i>4</i><b>느끼고</b>문을 닫고, 차 안팎의 dB를 두 화면으로 비교합니다. (정차 차음 비교)</li>
+      <li><i>5</i><b>선택한다</b>유지비를 계산해 ‘우리 가족 유지비 안내서’를 확인합니다.</li>
+    </ol>
+    <img class="overview" src="assets/popup-overview.png" alt="BYD 패밀리 팝업 조감도: 차량 2대와 다섯 단계 체험 위치">
+    <p class="foot">* 조감도는 기획 목업입니다.</p>
+  </div>
+</section>
+
+<main class="page" id="reserve">
+  <h1>팝업 예약하기</h1>
+  <div class="facts">
+    <div>일정<b>추후 확정</b></div>
+    <div>장소<b>추후 확정</b></div>
+    <div>체험 시간<b>한 팀 약 4분</b></div>
+  </div>
+  <div class="stepbar">
+    <strong>패밀리 팝업</strong>
+    <ol><li>1. 방문 일시</li><li>2. 동반 인원</li><li>3. 정보 입력</li><li>4. 동의</li></ol>
+  </div>
+
+  <form id="apply" novalidate>
+    <fieldset class="panel" style="border:0">
+      <h2>언제 방문하시겠어요?</h2>
+      <div class="choices three">
+        <label class="choice"><input type="radio" name="day" value="예시 토요일" required data-msg="방문일을 선택해 주세요."><b>토요일</b><span>예시 일자</span></label>
+        <label class="choice"><input type="radio" name="day" value="예시 일요일"><b>일요일</b><span>예시 일자</span></label>
+        <label class="choice"><input type="radio" name="day" value="예시 평일"><b>평일</b><span>예시 일자</span></label>
+      </div>
+      <div class="field"><label for="slot">방문 시간 *</label><select id="slot" name="slot" required data-msg="방문 시간을 선택해 주세요."><option value="">선택</option><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option></select></div>
+    </fieldset>
+
+    <fieldset class="panel" style="border:0">
+      <h2>누구와 함께 오시나요?</h2>
+      <div class="row">
+        <div class="field"><label for="adult">어른 *</label><select id="adult" name="adult"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option></select></div>
+        <div class="field"><label for="child">아이 *</label><select id="child" name="child"><option>0명</option><option selected>1명</option><option>2명</option><option>3명</option></select></div>
+      </div>
+      <label class="check"><input type="checkbox" name="stroller"><span>유모차를 가지고 갑니다.</span></label>
+      <label class="check"><input type="checkbox" name="seat"><span>‘우리 아이 자리’에서 카시트를 장착해 보고 싶습니다.</span></label>
+    </fieldset>
+
+    <fieldset class="panel" style="border:0">
+      <h2>예약자 정보를 입력해 주세요</h2>
+      <div class="field"><label for="name">이름 *</label><input id="name" name="name" autocomplete="off" required data-msg="이름을 입력해 주세요."></div>
+      <div class="field"><label for="phone">휴대전화 번호 *</label><input id="phone" name="phone" type="tel" autocomplete="off" inputmode="numeric" placeholder="010-0000-0000" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" required data-msg="휴대전화 번호를 확인해 주세요."></div>
+    </fieldset>
+
+    <fieldset class="panel" style="border:0">
+      <h2>예약 동의</h2>
+      <div class="box">수집 항목: 이름, 휴대전화 번호, 방문 일시, 동반 인원 / 목적: 예약 확인과 방문 안내 / 보유 기간: 확정 전<br>※ 시안의 예시 문구이며 실제 동의서가 아닙니다.</div>
+      <label class="check"><input type="checkbox" name="agree" required data-msg="필수 동의 항목을 확인해 주세요."><span>[필수] 개인정보 수집 및 이용에 동의합니다.</span></label>
+      <label class="check"><input type="checkbox" name="news"><span>[선택] 혜택과 소식 수신에 동의합니다.</span></label>
+    </fieldset>
+
+    <p class="error" role="alert"></p>
+    <div class="actions"><button type="button" class="btn prev">이전</button><button type="submit" class="btn dark next">다음</button></div>
+  </form>
+
+  <div id="done" class="done" hidden>
+    <div class="mark">✓</div>
+    <h2>팝업 예약 화면이 완료되었습니다</h2>
+    <p>실제 서비스라면 방문 전에 안내 메시지를 보냅니다.<br>이 시안은 예약을 접수하지 않습니다.</p>
+    <dl class="summary"></dl>
+    <div class="btns center"><a class="btn" href="index.html">처음으로</a><a class="btn dark" href="test-drive.html">시승도 신청하기</a></div>
+  </div>
+</main>
+
+<footer class="footer"><div class="wrap"><span class="logo"><img src="assets/byd-logo.svg" alt="BYD" width="73" height="14"></span><p>AGM 5기 Believe Your Drive(BYD) 팀의 학습용 시안입니다. BYD코리아가 제작하거나 승인한 페이지가 아닙니다.</p></div></footer>
+
+<script src="js/common.js"></script>
+<script>
+  initSteps({ onDone: d => [
+    ['방문 일시', `${d.get('day')} ${d.get('slot')}`],
+    ['동반 인원', `어른 ${d.get('adult')} · 아이 ${d.get('child')}`],
+    ['유모차', d.get('stroller') ? '동반' : '없음'],
+    ['카시트 체험', d.get('seat') ? '희망' : '선택 안 함'],
+  ] });
+</script>
+</body>
+</html>

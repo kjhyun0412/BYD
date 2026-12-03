@@ -9,21 +9,27 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="popup">
+<body>
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
-<header class="header solid">
-  <a class="logo" href="index.html"><img src="assets/byd-logo.svg" alt="BYD" width="93" height="18"></a>
-  <nav><a href="test-drive.html">시승 신청</a></nav>
-</header>
-
 <!-- 1. 신청란: 페이지에서 가장 먼저 보이는 영역 (맨 아래 '팝업 예약하기'를 누르면 여기로 올라옵니다) -->
-<main class="page" id="reserve">
-  <h1>팝업 예약하기</h1>
-  <div class="facts">
-    <div>일정<b>12.23 ~ 01.06</b></div>
-    <div>장소<b>수원 스타필드</b></div>
-    <div>체험 시간<b>한 팀 7분</b></div>
-  </div>
+<div id="reserve">
+<div style="position:relative">
+  <header class="header">
+    <a class="logo" href="index.html"><img src="assets/byd-logo-white.svg" alt="BYD" width="93" height="18"></a>
+    <nav><a href="test-drive.html">시승 신청</a></nav>
+  </header>
+
+  <section class="popup-top">
+    <h1>팝업 예약하기</h1>
+    <div class="facts">
+      <div>일정<b>12.23 ~ 01.06</b></div>
+      <div>장소<b>수원 스타필드</b></div>
+      <div>체험 시간<b>한 팀 7분</b></div>
+    </div>
+  </section>
+</div>
+
+<main class="page">
   <div class="stepbar">
     <strong>패밀리 팝업</strong>
     <ol><li>정보 입력</li></ol>
@@ -54,6 +60,7 @@
     <div class="btns center"><a class="btn" href="index.html">처음으로</a><a class="btn dark" href="test-drive.html">시승도 신청하기</a></div>
   </div>
 </main>
+</div>
 
 <!-- 2. 캠페인 설명 -->
 <div class="popup-hero">

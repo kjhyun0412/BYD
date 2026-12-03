@@ -26,39 +26,18 @@
   </div>
   <div class="stepbar">
     <strong>패밀리 팝업</strong>
-    <ol><li>1. 방문 일시</li><li>2. 동반 인원</li><li>3. 정보 입력</li><li>4. 동의</li></ol>
+    <ol><li>정보 입력</li></ol>
   </div>
 
   <form id="apply" novalidate>
     <fieldset class="panel" style="border:0">
-      <h2>언제 방문하시겠어요?</h2>
-      <div class="choices three">
-        <label class="choice"><input type="radio" name="day" value="예시 토요일" required data-msg="방문일을 선택해 주세요."><b>토요일</b><span>예시 일자</span></label>
-        <label class="choice"><input type="radio" name="day" value="예시 일요일"><b>일요일</b><span>예시 일자</span></label>
-        <label class="choice"><input type="radio" name="day" value="예시 평일"><b>평일</b><span>예시 일자</span></label>
-      </div>
-      <div class="field"><label for="slot">방문 시간 *</label><select id="slot" name="slot" required data-msg="방문 시간을 선택해 주세요."><option value="">선택</option><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option></select></div>
-    </fieldset>
-
-    <fieldset class="panel" style="border:0">
-      <h2>누구와 함께 오시나요?</h2>
-      <div class="row">
-        <div class="field"><label for="adult">어른 *</label><select id="adult" name="adult"><option>1명</option><option selected>2명</option><option>3명</option><option>4명</option></select></div>
-        <div class="field"><label for="child">아이 *</label><select id="child" name="child"><option>0명</option><option selected>1명</option><option>2명</option><option>3명</option></select></div>
-      </div>
-      <label class="check"><input type="checkbox" name="stroller"><span>유모차를 가지고 갑니다.</span></label>
-      <label class="check"><input type="checkbox" name="seat"><span>‘우리 아이 자리’에서 카시트를 장착해 보고 싶습니다.</span></label>
-    </fieldset>
-
-    <fieldset class="panel" style="border:0">
       <h2>예약자 정보를 입력해 주세요</h2>
       <div class="field"><label for="name">이름 *</label><input id="name" name="name" autocomplete="off" required data-msg="이름을 입력해 주세요."></div>
       <div class="field"><label for="phone">휴대전화 번호 *</label><input id="phone" name="phone" type="tel" autocomplete="off" inputmode="numeric" placeholder="010-0000-0000" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" required data-msg="휴대전화 번호를 확인해 주세요."></div>
-    </fieldset>
+      <p class="foot" style="text-align:left;margin:4px 0 24px">* 방문 일정과 장소는 확정되면 입력하신 번호로 안내드립니다.</p>
 
-    <fieldset class="panel" style="border:0">
       <h2>예약 동의</h2>
-      <div class="box">수집 항목: 이름, 휴대전화 번호, 방문 일시, 동반 인원 / 목적: 예약 확인과 방문 안내 / 보유 기간: 확정 전<br>※ 시안의 예시 문구이며 실제 동의서가 아닙니다.</div>
+      <div class="box">수집 항목: 이름, 휴대전화 번호 / 목적: 예약 확인과 일정 안내 / 보유 기간: 확정 전<br>※ 시안의 예시 문구이며 실제 동의서가 아닙니다.</div>
       <label class="check"><input type="checkbox" name="agree" required data-msg="필수 동의 항목을 확인해 주세요."><span>[필수] 개인정보 수집 및 이용에 동의합니다.</span></label>
       <label class="check"><input type="checkbox" name="news"><span>[선택] 혜택과 소식 수신에 동의합니다.</span></label>
     </fieldset>
@@ -117,10 +96,9 @@
 <script src="js/common.js"></script>
 <script>
   initSteps({ onDone: d => [
-    ['방문 일시', `${d.get('day')} ${d.get('slot')}`],
-    ['동반 인원', `어른 ${d.get('adult')} · 아이 ${d.get('child')}`],
-    ['유모차', d.get('stroller') ? '동반' : '없음'],
-    ['카시트 체험', d.get('seat') ? '희망' : '선택 안 함'],
+    ['예약자', d.get('name')],
+    ['연락처', d.get('phone')],
+    ['안내 방법', '일정 확정 후 문자 안내'],
   ] });
 </script>
 </body>

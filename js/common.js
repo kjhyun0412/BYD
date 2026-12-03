@@ -33,7 +33,7 @@ function initSteps({ onDone }) {
   }
 
   // 단계가 바뀌어도 페이지 맨 위가 아니라 신청란 위치에 머문다.
-  const keepAt = el => el.scrollIntoView({ block: 'start' });
+  const keepAt = el => { if (el) el.scrollIntoView({ block: 'start' }); };
 
   prev.addEventListener('click', () => {
     if (at === 0) location.href = 'index.html';
@@ -54,7 +54,8 @@ function initSteps({ onDone }) {
       d.append(dt, dd); return d;
     }));
     form.hidden = true;
-    document.querySelector('.stepbar').hidden = true;
+    const bar = document.querySelector('.stepbar');
+    if (bar) bar.hidden = true;
     document.querySelector('#done').hidden = false;
     keepAt(document.querySelector('#done'));
   });

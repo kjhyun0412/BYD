@@ -45,7 +45,6 @@ h1,h2,h3{color:var(--ink);line-height:1.3}
 /* hero */
 .hero{min-height:max(640px,92vh);display:flex;align-items:flex-end;color:#fff;background-color:#1c1f22}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
-.hero.photo:not(.filled)::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 70% 30%,#4a5056,transparent 70%)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
 .hero .slot{z-index:3}
 .hero p.eyebrow{font-size:16px;font-weight:500}
@@ -141,7 +140,7 @@ section.gray{background:var(--bg)}
 
 /* popup page */
 .popup-hero{background:var(--ink);color:#ddd;text-align:center;padding:80px 20px}
-.popup-hero h1{color:#fff;font-size:clamp(30px,5vw,50px);margin:10px 0 14px}
+.popup-hero h1,.popup-hero h2{color:#fff;font-size:clamp(30px,5vw,50px);margin:10px 0 14px}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;list-style:none}
 .flow li{background:#fff;border-radius:10px;padding:22px 18px;font-size:13px}
 .flow b{display:block;color:var(--ink);font-size:17px;margin:8px 0}
@@ -150,6 +149,14 @@ section.gray{background:var(--bg)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:36px;text-align:center}
 .facts div{border:1px solid var(--line);border-radius:10px;padding:18px}
 .facts b{display:block;color:var(--ink);font-size:18px}
+
+/* 팝업 예약 페이지 상단: 첫 페이지(히어로)와 같은 블랙 배경 → 아래는 화이트 */
+.popup-top{position:relative;background:#1c1f22;padding:128px 20px 56px;overflow:hidden}
+.popup-top>*{position:relative;z-index:2;max-width:800px;margin-left:auto;margin-right:auto}
+.popup-top h1{color:#fff;text-align:center;font-size:30px;font-weight:600;margin-bottom:32px}
+.popup-top .facts{margin-bottom:0}
+.popup-top .facts div{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);color:#c8cbce}
+.popup-top .facts b{color:#fff}
 
 @media(max-width:900px){
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -170,3 +177,13 @@ section.gray{background:var(--bg)}
   .stepbar{border-radius:14px}
   .bottombar{display:flex}
 }
+
+/* 모든 블랙 구간 공통: 같은 그라데이션 + 천천히 움직이는 빛 */
+.popup-top,.popup-hero,.final,.hero.photo{position:relative;overflow:hidden;isolation:isolate}
+.popup-top,.popup-hero,.final,.hero.photo:not(.filled){background-color:#1c1f22}
+.popup-top::before,.popup-hero::before,.final::before,.hero.photo:not(.filled)::before{content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(45% 40% at 70% 30%,rgba(112,120,130,.55),transparent 70%),radial-gradient(40% 35% at 20% 75%,rgba(70,78,88,.5),transparent 70%),radial-gradient(35% 30% at 85% 85%,rgba(53,80,176,.22),transparent 70%);
+  animation:fxdrift 18s ease-in-out infinite alternate}
+.popup-top::after,.popup-hero::after,.final::after,.hero.photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+@keyframes fxdrift{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(5%,4%,0) scale(1.12)}100%{transform:translate3d(-3%,6%,0) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.popup-top::before,.popup-hero::before,.final::before,.hero.photo:not(.filled)::before{animation:none}}

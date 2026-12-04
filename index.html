@@ -7,7 +7,7 @@
 <title>[학습용 시안] BYD SEALION 6 DM-i · 일상에 여유를 충전하다</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
@@ -18,7 +18,28 @@
     <nav><a href="test-drive.html">시승 신청</a><a href="popup.html">팝업 신청</a></nav>
   </header>
 
-  <div class="hero photo" id="hero" data-photo="assets/hero.jpg">
+  <div class="hero drive" id="hero">
+    <!-- 주행 장면: 배경·도로가 흐르고 바퀴가 돕니다 (장식 요소) -->
+    <div class="scene" aria-hidden="true">
+      <div class="layer city"><img src="assets/drive/city.jpg" alt=""><img src="assets/drive/city.jpg" alt=""></div>
+      <div class="layer road"></div>
+      <div class="layer rail"></div>
+      <div class="car">
+        <div class="car-in">
+          <span class="beam"></span><span class="tail"></span><span class="shadow"></span>
+          <div class="body">
+            <img class="shell" src="assets/drive/car.png" width="1600" height="585" alt="">
+            <img class="wheel front" src="assets/drive/wheel.png?v=4" alt="">
+            <img class="wheel rear" src="assets/drive/wheel.png?v=4" alt="">
+            <img class="cap front" src="assets/drive/cap.png" alt="">
+            <img class="cap rear" src="assets/drive/cap.png" alt="">
+            <span class="shine"></span>
+          </div>
+        </div>
+      </div>
+      <div class="speed"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <button type="button" class="motion" aria-pressed="false">움직임 멈춤</button>
     <div class="wrap">
       <p class="eyebrow en">Behind Your Drive</p>
       <h1>일상에 여유를<br>충전하다</h1>
@@ -28,7 +49,7 @@
         <a class="btn white" href="test-drive.html">시승 신청</a>
         <a class="btn light" href="popup.html">팝업 신청</a>
       </div>
-      <small>* 게재된 설명 및 이미지는 실제 판매 모델과 차이가 있을 수 있습니다. 첫 화면은 합성 연출 이미지입니다.</small>
+      <small>* 게재된 설명 및 이미지는 실제 판매 모델과 차이가 있을 수 있습니다. 첫 화면은 합성 연출 이미지이며 실제 주행 영상이 아닙니다.</small>
     </div>
   </div>
 </div>
@@ -149,6 +170,13 @@
 
 <script src="js/common.js"></script>
 <script>
+  // 첫 화면 움직임 멈춤/재생
+  const motion = document.querySelector('.hero .motion');
+  motion.addEventListener('click', () => {
+    const paused = document.getElementById('hero').classList.toggle('paused');
+    motion.textContent = paused ? '움직임 재생' : '움직임 멈춤';
+    motion.setAttribute('aria-pressed', paused);
+  });
   // 모바일: 히어로와 마지막 신청 구간 밖에서만 하단 버튼 표시
   const seen = new Set();
   const io = new IntersectionObserver(es => {

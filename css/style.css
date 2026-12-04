@@ -74,13 +74,29 @@ section.gray{background:var(--bg)}
 .specs .num em{font-style:normal;font-size:clamp(12px,1.3vw,16px);font-weight:400;color:var(--sub);margin-left:4px}
 .foot{font-size:12px;color:var(--sub);text-align:center;margin-top:28px}
 
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:#fff;border-radius:10px;padding:30px 24px}
+/* 걱정 해소: B·Y·D 카드. 마우스를 올리면 사진이 확대되고 상세 정보가 펼쳐집니다.
+   min-height 는 펼쳐질 자리를 미리 잡아 아래 구간이 밀리지 않게 합니다 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;min-height:590px}
+#worry{padding-bottom:24px}
+.card{overflow:hidden;border-radius:10px;background:#fff;cursor:pointer;transition:box-shadow .35s}
+.card:focus-visible{outline:2px solid var(--dmi);outline-offset:3px}
+.card .pic{overflow:hidden;aspect-ratio:3/2}
+.card .thumb{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .over{padding:22px 24px 26px}
 .card .step{font-family:Montserrat,sans-serif;font-size:13px;color:var(--sub)}
-.card h3{font-size:22px;margin:6px 0 4px}
-.card .q{color:var(--ink);font-weight:600;margin-bottom:14px}
+.card h3{margin:6px 0 14px;line-height:1.2}
+.card h3 .en{display:block;font-size:clamp(21px,2.1vw,28px);font-weight:400;color:var(--ink);white-space:nowrap}
+.card h3 em{font-style:normal;font-weight:700;font-size:1.5em;margin-right:1px}
+.card h3 small{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-top:6px}
+.card .q{color:var(--ink);font-weight:600;font-size:15px}
 .card p{font-size:14px}
+.card .more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s ease,opacity .35s ease}
+.card .more>div{min-height:0;overflow:hidden}
+.card .more p:first-child{padding-top:14px}
 .card .note{font-size:12px;color:var(--sub);margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.card:is(:hover,:focus){box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.card:is(:hover,:focus) .thumb{transform:scale(1.1)}
+.card:is(:hover,:focus) .more{grid-template-rows:1fr;opacity:1}
 
 .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .offer{border:1px solid var(--line);border-radius:10px;padding:34px 28px}
@@ -141,8 +157,6 @@ section.gray{background:var(--bg)}
 .summary dd{color:var(--ink);font-weight:600;text-align:right}
 
 /* photos */
-.card{overflow:hidden}
-.card .thumb{width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-30px -24px 20px}
 .family{width:100%;height:auto;border-radius:10px;margin-bottom:24px}
 .hero.photo.filled::after{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
 @media(min-width:641px){.hero.photo.filled::after{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 66%,rgba(0,0,0,.72))}}
@@ -171,7 +185,7 @@ section.gray{background:var(--bg)}
 .popup-top .facts b{color:#fff}
 
 @media(max-width:900px){
-  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr;max-width:520px;margin:0 auto}
   .offers{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr}
 }
@@ -181,16 +195,28 @@ section.gray{background:var(--bg)}
   section.block{padding:72px 0}
   .hero .wrap{padding-bottom:70px}
   .hero.photo.filled{background-image:url("../assets/hero-mobile.jpg")!important}
-  .family{aspect-ratio:4/3;object-fit:cover}
+  .family{aspect-ratio:7/4;object-fit:cover;object-position:64% 50%}
   .hero .btns .btn{flex:1;min-width:0}
   .subnav{margin:-27px 10px 0;padding:0 8px 0 14px;font-size:13px;overflow-x:auto}
   .subnav{justify-content:space-between}
   .subnav strong,.subnav a[href="test-drive.html"]{display:none}
   .specs{grid-template-columns:1fr}
-  .cards,.choices,.choices.three,.row,.facts{grid-template-columns:1fr}
+  .choices,.choices.three,.row,.facts{grid-template-columns:1fr}
   .stepbar{border-radius:14px}
   .bottombar{display:flex}
 }
+
+/* 마우스를 올릴 수 없는 화면에서는 상세 정보를 항상 보여 줍니다 */
+@media(max-width:900px),(hover:none){
+  .title .hint{display:none}
+  .cards{min-height:0}
+  #worry{padding-bottom:72px}
+  .card{cursor:auto}
+  .card .more{grid-template-rows:1fr;opacity:1}
+  .card:is(:hover,:focus){box-shadow:none}
+  .card:is(:hover,:focus) .thumb{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.card,.card .thumb,.card .more{transition:none}}
 
 /* 모든 블랙 구간 공통: 같은 그라데이션 + 천천히 움직이는 빛 */
 .popup-top,.popup-hero,.final,.hero.photo{position:relative;overflow:hidden;isolation:isolate}

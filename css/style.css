@@ -218,8 +218,6 @@ section.gray{background:var(--bg)}
 .wheel{position:absolute;width:12.7%;top:60.62%;border-radius:50%;animation:spin .9s linear infinite}
 .wheel.front{left:13.79%}
 .wheel.rear{left:73.47%}
-.shine{position:absolute;inset:0;mix-blend-mode:screen;-webkit-mask:url("../assets/drive/car.png") center/100% 100% no-repeat;mask:url("../assets/drive/car.png") center/100% 100% no-repeat;
-  background:linear-gradient(105deg,transparent 40%,rgba(150,185,235,.3) 49%,rgba(220,235,255,.12) 53%,transparent 62%) 0 0/300% 100% no-repeat;animation:shine 3.4s linear infinite}
 .shadow{position:absolute;left:0;right:0;bottom:-4%;height:12%;filter:blur(3px);background:radial-gradient(ellipse 10% 40% at 20.1% 55%,rgba(0,0,0,.95),transparent),radial-gradient(ellipse 10% 40% at 79.8% 55%,rgba(0,0,0,.95),transparent),radial-gradient(ellipse 50% 40% at 50% 45%,rgba(0,0,0,.55),transparent)}
 .cap{position:absolute;width:2.94%;top:73.96%}
 .cap.front{left:18.66%}
@@ -241,7 +239,6 @@ section.gray{background:var(--bg)}
 @keyframes spin{to{transform:rotate(-360deg)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-.45%)}}
 @keyframes drive-in{from{transform:translateX(75vw)}to{transform:translateX(0)}}
-@keyframes shine{from{background-position:-20% 0}to{background-position:120% 0}}
 @keyframes tail{from{opacity:.65}to{opacity:1}}
 @keyframes streak{from{transform:translateX(0)}to{transform:translateX(620%)}}
 /* 첫 화면 신청 버튼 크게 */

@@ -115,8 +115,6 @@ section.gray{background:var(--bg)}
 .benefits .no{display:block;color:var(--dmi);font-size:15px;font-weight:700}
 .benefits h4{color:var(--ink);font-size:clamp(23px,2.6vw,30px);line-height:1.35;margin-bottom:12px}
 .benefits p{color:#3d4043;font-size:17px;line-height:1.7}
-.offer-group .btns.center{margin-top:28px}
-.offer-group .btns .btn{min-width:220px}
 .offer-group.buy{background:var(--ink);border-radius:14px;padding:52px 40px 44px}
 .buy .offer-head .label{background:#fff;color:var(--ink)}
 .buy .offer-head h3{color:#fff}
@@ -241,7 +239,6 @@ section.gray{background:var(--bg)}
   .benefits .photos{grid-template-columns:1fr;grid-template-rows:none;aspect-ratio:auto}
   .benefits .photos img{height:auto;aspect-ratio:4/3}
   .benefits .photos.home img{aspect-ratio:3/2;object-position:62% 70%}
-  .offer-group .btns .btn{width:100%}
   .offer-group.buy{padding:36px 14px 30px}
   .picks li{gap:16px;padding:22px 18px}
   .picks h5{font-size:19px}
@@ -257,7 +254,6 @@ section.gray{background:var(--bg)}
 
 /* 마우스를 올릴 수 없는 화면에서는 상세 정보를 항상 보여 줍니다 */
 @media(max-width:900px),(hover:none){
-  .title .hint{display:none}
   .cards{min-height:0}
   #worry{padding-bottom:72px}
   .card{cursor:auto}
@@ -348,3 +344,69 @@ section.gray{background:var(--bg)}
   .hero .motion{right:12px;bottom:auto;top:68px}
 }
 @media (prefers-reduced-motion:reduce){.scene *,.scene *::before,.scene *::after{animation:none!important}.speed,.hero .motion{display:none}}
+
+/* ── 첫 화면(index)의 아래 구간도 화면 폭을 가득 채웁니다 (PC·태블릿 가로) ── */
+@media(min-width:901px){
+  .full{--pad:clamp(28px,5vw,110px);--seam:6px}
+  .full section.block:where(:not(#specs)){padding:clamp(100px,9vw,170px) 0}
+  .full section.block:where(:not(#specs)) .wrap{max-width:none;padding:0 var(--pad)}
+  .full section:where(:not(#specs)) .title{margin-bottom:clamp(52px,5vw,88px)}
+  .full section:where(:not(#specs)) .title h2{font-size:clamp(34px,3.6vw,64px);letter-spacing:-.03em}
+  .full section:where(:not(#specs)) .title p{font-size:clamp(16px,1.25vw,21px);margin-top:16px}
+  .full section:where(:not(#specs)) .foot{font-size:13px}
+
+  /* 걱정 해소: 카드 세 장이 화면 끝까지 */
+  .full section#worry{padding-bottom:var(--seam)}
+  .full #worry .wrap{padding:0 var(--seam)}
+  .full .cards{gap:var(--seam);min-height:calc(33.3vw * .625 + 400px)}
+  .full .card{border-radius:0}
+  .full .card .pic{aspect-ratio:16/10}
+  .full .card .over{padding:clamp(26px,2.6vw,52px) clamp(24px,3vw,60px) clamp(30px,2.8vw,56px)}
+  .full .card .step{font-size:15px}
+  .full .card h3 .en{font-size:clamp(26px,2.4vw,44px)}
+  .full .card h3 small{font-size:clamp(14px,1vw,17px)}
+  .full .card .q{font-size:clamp(16px,1.25vw,22px)}
+  .full .card p{font-size:clamp(14px,1.05vw,18px)}
+  .full .card .note{font-size:clamp(12px,.85vw,14px)}
+
+  /* 시승 혜택: 사진과 오퍼를 화면 전체 폭으로 */
+  .full section#offer{padding-bottom:0}
+  .full #offer .wrap{padding:0}
+  .full #offer .title{padding:0 var(--pad)}
+  .full .family{border-radius:0;margin:0}
+  .full .offer-group{margin-top:clamp(90px,8vw,150px)}
+  .full .offer-head{margin-bottom:clamp(36px,3.4vw,60px);padding:0 var(--pad)}
+  .full .offer-head .label{font-size:clamp(15px,1.1vw,19px);padding:9px 24px}
+  .full .offer-head h3{font-size:clamp(32px,3.2vw,56px);margin-top:20px}
+  .full .offer-head p{font-size:clamp(18px,1.35vw,23px)}
+  .full .benefits{gap:var(--seam);padding:0 var(--seam)}
+  .full .benefits li{border-radius:0;padding:clamp(40px,3.6vw,68px) clamp(24px,2.8vw,56px)}
+  .full .benefits .photos{margin:28px 0 clamp(28px,2.4vw,44px)}
+  .full .benefits .no{font-size:clamp(15px,1.15vw,20px)}
+  .full .benefits h4{font-size:clamp(28px,2.6vw,48px)}
+  .full .benefits p{font-size:clamp(17px,1.25vw,22px)}
+  .full .offer-group.buy{border-radius:0;padding:clamp(80px,7vw,130px) var(--pad)}
+  .full .buy .offer-head{padding:0}
+  .full .picks{gap:clamp(14px,1.2vw,24px)}
+  .full .picks li{gap:clamp(22px,2.4vw,44px);padding:clamp(34px,3.4vw,66px) clamp(28px,4vw,80px)}
+  .full .picks .ic{width:clamp(82px,6.6vw,124px);height:clamp(82px,6.6vw,124px)}
+  .full .picks .ic svg{width:60%;height:60%}
+  .full .picks h5{font-size:clamp(22px,1.9vw,34px);margin-bottom:10px}
+  .full .picks p{font-size:clamp(16px,1.2vw,21px)}
+  .full .flowline{margin-top:clamp(40px,4vw,72px);padding-top:clamp(40px,3.6vw,64px)}
+  .full .flowline li{font-size:clamp(17px,1.25vw,22px)}
+  .full .offer-foot{margin:0;padding:26px var(--pad) 30px}
+
+  /* 자주 묻는 질문: 제목은 왼쪽, 질문은 오른쪽 넓은 칸 */
+  .full #faq .wrap{max-width:none;display:grid;grid-template-columns:minmax(300px,1fr) 2fr;column-gap:clamp(40px,5vw,110px);align-content:start}
+  .full #faq .title{grid-column:1;grid-row:1 / span 3;text-align:left;margin:0}
+  .full #faq details{grid-column:2}
+  .full #faq summary{font-size:clamp(18px,1.45vw,25px);padding:clamp(28px,2.4vw,44px) 4px}
+  .full #faq details p{font-size:clamp(16px,1.15vw,20px)}
+
+  /* 마지막 신청 구간과 바닥글 */
+  .full section.final{padding:clamp(130px,12vw,230px) 0}
+  .full .final .title p{font-size:clamp(17px,1.4vw,23px)}
+  .full .final .btn{min-width:260px;height:66px;font-size:18px}
+  .full .footer .wrap{max-width:none;padding:0 var(--pad)}
+}

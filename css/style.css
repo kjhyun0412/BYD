@@ -199,3 +199,16 @@ section.gray{background:var(--bg)}
 .popup-top::after,.popup-hero::after,.final::after,.hero.photo::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
 @keyframes fxdrift{0%{transform:translate3d(-6%,-4%,0) scale(1)}50%{transform:translate3d(5%,4%,0) scale(1.12)}100%{transform:translate3d(-3%,6%,0) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.popup-top::before,.popup-hero::before,.final::before,.hero.photo:not(.filled)::before{animation:none}}
+
+/* 히어로 주행 연출: 차를 향해 천천히 다가가는 카메라 + 도로 위로 흐르는 속도감 빛줄기 (소리·영상 파일 없음) */
+.hero.photo.filled::before{content:"";position:absolute;inset:-6%;z-index:-1;background:inherit;background-size:cover;transform-origin:72% 66%;animation:herodrive 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes herodrive{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.14) translate3d(-2.5%,-1%,0)}}
+.hero-fx{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.hero-fx i{position:absolute;left:0;height:2px;border-radius:2px;width:34%;opacity:0;mix-blend-mode:screen;background:linear-gradient(90deg,transparent,rgba(190,215,255,.85),transparent);animation:herostreak 3.2s linear infinite}
+.hero-fx i:nth-child(1){top:60%;animation-duration:2.6s}
+.hero-fx i:nth-child(2){top:68%;width:46%;animation-duration:3.4s;animation-delay:-1.2s}
+.hero-fx i:nth-child(3){top:76%;width:60%;height:3px;animation-duration:2.2s;animation-delay:-.6s}
+.hero-fx i:nth-child(4){top:84%;width:40%;animation-duration:3s;animation-delay:-2s}
+.hero-fx i:nth-child(5){top:92%;width:70%;height:3px;animation-duration:1.9s;animation-delay:-1s}
+@keyframes herostreak{0%{transform:translateX(320%);opacity:0}15%{opacity:.8}85%{opacity:.8}100%{transform:translateX(-140%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero.photo.filled::before{animation:none}.hero-fx{display:none}}

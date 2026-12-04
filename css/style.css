@@ -242,6 +242,25 @@ section.gray{background:var(--bg)}
 @keyframes shine{from{background-position:-20% 0}to{background-position:120% 0}}
 @keyframes tail{from{opacity:.65}to{opacity:1}}
 @keyframes streak{from{transform:translateX(0)}to{transform:translateX(620%)}}
+/* 첫 화면 신청 버튼 크게 */
+.hero.drive .btns{gap:16px}
+.hero.drive .btns .btn{min-width:210px;height:66px;font-size:18px;font-weight:700}
+/* PC: 문구 묶음을 위쪽에 배치 (좁은 화면은 차가 위에 있어 아래 배치 유지) */
+@media(min-width:1101px){
+  .hero.drive{align-items:flex-start}
+  /* 문구 영역의 아래 끝 = 타이어가 닿는 선(--g): 버튼과 안내 문구가 바퀴 선에 맞음 */
+  .hero.drive .wrap{position:absolute;top:0;left:0;right:0;height:var(--g);max-width:none;display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(84px,12vh,150px);padding-bottom:0;padding-left:calc(28px + max(0px, (100% - 1200px) / 4))}
+  .hero.drive h1{font-size:min(clamp(40px,7vw,76px),9.5vh)}
+  .hero.drive .lead{margin-bottom:16px}
+  .hero.drive .btns{margin-top:auto}
+  .hero.drive small{margin-top:16px;line-height:1.2}
+}
+/* 좁은 PC 화면: 안내 문구를 버튼 폭에서 줄바꿈해 앞바퀴를 가리지 않음 */
+@media(min-width:1101px) and (max-width:1400px){.hero.drive small{max-width:436px;word-break:keep-all}}
+@media(min-width:1101px) and (max-height:780px){
+  .hero.drive .btns .btn{height:56px}
+  .hero.drive small{margin-top:10px}
+}
 @media(max-width:1100px){
   .hero.drive{--g:350px;--cw:min(74vw,640px);min-height:max(880px,92vh)}
 }
@@ -249,6 +268,8 @@ section.gray{background:var(--bg)}
   .hero.drive{--g:290px;--cw:96vw;min-height:max(800px,92vh)}
   .hero.drive::after{background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 18%,transparent 40%,rgba(0,0,0,.72) 62%)}
   .car{right:2%}
+  .hero.drive .btns{gap:10px}
+  .hero.drive .btns .btn{min-width:0;height:60px;font-size:17px}
   .beam{display:none}
   .hero .motion{right:12px;bottom:auto;top:68px}
 }

@@ -50,9 +50,9 @@
       <p>충전한 전기로 출퇴근하고, 명절 장거리는 엔진이 함께합니다.</p>
     </div>
     <div class="specs">
-      <div><b>EV모드 주행거리</b><div class="num">70<em>km</em></div></div>
-      <div><b>복합 연비 (휘발유)</b><div class="num">15.2<em>km/L</em></div></div>
-      <div><b>판매 가격</b><div class="num">3,750<em>만 원</em></div></div>
+      <div><b>총 주행 가능 거리</b><div class="num"><span class="approx">약</span> <span data-count="982">982</span><em>km</em></div><small class="sub">(배터리·연료 완충 기준)</small></div>
+      <div><b>복합 연비 (휘발유)</b><div class="num"><span data-count="15.2" data-dec="1">15.2</span><em>km/L</em></div></div>
+      <div><b>판매 가격</b><div class="num"><span data-count="3750">3,750</span><em>만 원</em></div></div>
     </div>
     <p class="foot">* BYD코리아 공식 홈페이지 기재값 (2026-12-03 확인). SEALION 6 DM-i 기준이며 AWD 트림은 4,190만 원입니다.<br>주행거리와 연비는 도로 환경, 적재량, 속도, 기상 조건, 운전 방법에 따라 달라질 수 있습니다.</p>
   </div>
@@ -163,6 +163,31 @@
     document.querySelector('#bar').classList.toggle('show', seen.size === 0);
   });
   ['hero', 'apply-now'].forEach(id => io.observe(document.getElementById(id)));
+</script>
+<script>
+  // 주요 수치: 화면에 보이면 0에서 목표값까지 카운트업
+  (function () {
+    const els = document.querySelectorAll('[data-count]');
+    const fmt = (el, v) => {
+      const d = +(el.dataset.dec || 0);
+      return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    };
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window)) return;
+    els.forEach(el => el.textContent = fmt(el, 0));
+    const run = el => {
+      const to = +el.dataset.count, t0 = performance.now(), dur = 1800;
+      const step = now => {
+        const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(el, to * e);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const o = new IntersectionObserver(es => es.forEach(x => {
+      if (x.isIntersecting) { run(x.target); o.unobserve(x.target); }
+    }), { threshold: 0.6 });
+    els.forEach(el => o.observe(el));
+  })();
 </script>
 </body>
 </html>

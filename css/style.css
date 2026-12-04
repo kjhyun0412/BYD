@@ -98,11 +98,45 @@ section.gray{background:var(--bg)}
 .card:is(:hover,:focus) .thumb{transform:scale(1.1)}
 .card:is(:hover,:focus) .more{grid-template-rows:1fr;opacity:1}
 
-.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.offer{border:1px solid var(--line);border-radius:10px;padding:34px 28px}
-.offer .tag{font-size:12px;font-weight:700;color:var(--dmi)}
-.offer h3{font-size:21px;margin:8px 0 10px}
-.offer p{font-size:14px}
+/* 오퍼: 첫 시승(혜택 2개) / 첫 구매(1개 선택) */
+.offer-group{margin-top:72px}
+.offer-head{text-align:center;margin-bottom:32px}
+.offer-head .label{display:inline-block;background:var(--ink);color:#fff;font-size:15px;font-weight:700;padding:7px 18px;border-radius:99px}
+.offer-head h3{color:var(--ink);font-size:clamp(25px,3.2vw,36px);line-height:1.3;margin-top:16px}
+.offer-head p{color:#3d4043;font-size:18px;margin-top:10px}
+.offer-group ul,.offer-group ol{list-style:none}
+.offer-group svg{flex:none;width:56px;height:56px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.benefits li{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:36px 24px 40px;text-align:center}
+.benefits .photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:100%;gap:12px;aspect-ratio:2/1;margin:20px 0 22px}
+.benefits .photos img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;border-radius:10px;background:#fff}
+.benefits .photos.home{grid-template-columns:1fr}
+.benefits .photos.home img{object-fit:cover;object-position:50% 70%}
+.benefits .no{display:block;color:var(--dmi);font-size:15px;font-weight:700}
+.benefits h4{color:var(--ink);font-size:clamp(23px,2.6vw,30px);line-height:1.35;margin-bottom:12px}
+.benefits p{color:#3d4043;font-size:17px;line-height:1.7}
+.offer-group .btns.center{margin-top:28px}
+.offer-group .btns .btn{min-width:220px}
+.offer-group.buy{background:var(--ink);border-radius:14px;padding:52px 40px 44px}
+.buy .offer-head .label{background:#fff;color:var(--ink)}
+.buy .offer-head h3{color:#fff}
+.buy .offer-head p{color:#e4e6e8}
+.buy .offer-head strong{color:#fff;font-weight:800}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.picks li{display:flex;gap:22px;align-items:center;background:#fff;border-radius:12px;padding:30px 28px}
+.picks h5{color:var(--ink);font-size:22px;line-height:1.35;margin-bottom:6px}
+.picks p{color:#3d4043;font-size:16px;line-height:1.7}
+/* 구매 순서: 전체 폭을 4등분해 번호를 가는 선으로 잇습니다 */
+.flowline{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;padding-top:34px;border-top:1px solid rgba(255,255,255,.28);counter-reset:f}
+.flowline li{counter-increment:f;position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:#fff;font-weight:600;font-size:17px}
+.flowline li::before{content:counter(f);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);font-size:16px;font-weight:700}
+.flowline li+li::after{content:"";position:absolute;top:20px;left:calc(-50% + 34px);width:calc(100% - 68px);height:1px;background:rgba(255,255,255,.4)}
+/* 구매 옵션 아이콘 */
+.picks .ic{flex:none;display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:#eef1f8}
+.picks .ic svg{width:50px;height:50px;stroke-width:2.4}
+.picks .ic .ac{stroke:var(--dmi)}
+.picks .ic .dot{fill:var(--dmi);stroke:none}
+.foot.offer-foot{font-size:14px;color:#6b6f73}
 
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--ink)}
@@ -186,7 +220,7 @@ section.gray{background:var(--bg)}
 
 @media(max-width:900px){
   .cards{grid-template-columns:1fr;max-width:520px;margin:0 auto}
-  .offers{grid-template-columns:1fr}
+  .picks{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr}
 }
 @media(max-width:640px){
@@ -202,6 +236,21 @@ section.gray{background:var(--bg)}
   .subnav strong,.subnav a[href="test-drive.html"]{display:none}
   .specs{grid-template-columns:1fr}
   .choices,.choices.three,.row,.facts{grid-template-columns:1fr}
+  .offer-group{margin-top:52px}
+  .benefits{grid-template-columns:1fr;gap:14px}
+  .benefits .photos{grid-template-columns:1fr;grid-template-rows:none;aspect-ratio:auto}
+  .benefits .photos img{height:auto;aspect-ratio:4/3}
+  .benefits .photos.home img{aspect-ratio:3/2;object-position:62% 70%}
+  .offer-group .btns .btn{width:100%}
+  .offer-group.buy{padding:36px 14px 30px}
+  .picks li{gap:16px;padding:22px 18px}
+  .picks h5{font-size:19px}
+  .picks p{font-size:15px}
+  .flowline{grid-template-columns:1fr;gap:26px;width:max-content;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+  .flowline li{flex-direction:row;gap:14px;text-align:left}
+  .flowline li+li::after{top:-23px;left:19px;width:1px;height:20px}
+  .picks .ic{width:64px;height:64px}
+  .picks .ic svg{width:40px;height:40px}
   .stepbar{border-radius:14px}
   .bottombar{display:flex}
 }

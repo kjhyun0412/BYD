@@ -836,3 +836,9 @@ section.gray{background:var(--bg)}
   .subnav a.m1{margin-left:0}
   .subnav a:not(.logo){font-size:12px}
 }
+
+/* 고정 화면에서 상단 바에 제목이 가리지 않게 위쪽을 비움 */
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  #buyScene.live .stage{padding-top:82px;padding-bottom:clamp(14px,2.6vh,32px);justify-content:center}
+  #buyScene.live .slides{max-width:calc((100svh - 300px) * 1.5 + 16px)}
+}

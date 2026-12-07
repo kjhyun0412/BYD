@@ -143,7 +143,13 @@ section.gray{background:var(--bg)}
 /* photos */
 .card{overflow:hidden}
 .card .thumb{width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;margin:-30px -24px 20px}
-.family{width:100%;height:auto;border-radius:10px;margin-bottom:24px}
+.family-wrap{position:relative;overflow:hidden;border-radius:10px;margin-bottom:24px;isolation:isolate}
+.family{display:block;width:100%;height:auto;transform:scale(1.08);will-change:transform}
+.family-cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:64px 28px 24px;color:#fff;font-size:clamp(18px,2.4vw,28px);font-weight:600;letter-spacing:-.01em;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5));text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.js-fx .offer.pre,.js-fx .family-cap.pre{opacity:0;transform:translateY(16px)}
+.js-fx .offer,.js-fx .family-cap{transition:opacity .4s ease-out,transform .45s ease-out,border-color .3s ease,box-shadow .3s ease}
+.js-fx .offer.pre.in,.js-fx .family-cap.pre.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.family{transform:none!important}.js-fx .offer.pre,.js-fx .family-cap.pre{opacity:1;transform:none}}
 .hero.photo.filled::after{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
 @media(min-width:641px){.hero.photo.filled::after{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 66%,rgba(0,0,0,.72))}}
 .ad{max-width:960px;margin:36px auto 0}
@@ -181,7 +187,7 @@ section.gray{background:var(--bg)}
   section.block{padding:72px 0}
   .hero .wrap{padding-bottom:70px}
   .hero.photo.filled{background-image:url("../assets/hero-mobile.jpg")!important}
-  .family{aspect-ratio:4/3;object-fit:cover}
+  .family{aspect-ratio:3/2;object-fit:cover;object-position:60% 50%}
   .hero .btns .btn{flex:1;min-width:0}
   .subnav{margin:-27px 10px 0;padding:0 8px 0 14px;font-size:13px;overflow-x:auto}
   .subnav{justify-content:space-between}
@@ -206,3 +212,17 @@ section.gray{background:var(--bg)}
 .hero-video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:72% 60%;opacity:0;transition:opacity .8s;pointer-events:none}
 .hero-video.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+/* 걱정 카드: 평소엔 번호·키워드·질문만, 마우스를 올리면 살짝 커지며 설명이 펼쳐진다 */
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card .more{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s ease,opacity .4s ease}
+.card .more>div{overflow:hidden;min-height:0}
+@media (hover:hover){
+  .cards{align-items:start}
+  .card .more{grid-template-rows:0fr;opacity:0}
+  .card:hover,.card:focus-visible,.card:focus-within{transform:scale(1.03);box-shadow:0 14px 32px rgba(0,0,0,.12);position:relative;z-index:1}
+  .card:hover .more,.card:focus-visible .more,.card:focus-within .more{grid-template-rows:1fr;opacity:1}
+  .card .thumb{transition:transform .5s ease}
+  .card:hover .thumb{transform:scale(1.05)}
+}
+@media (prefers-reduced-motion:reduce){.card,.card .more,.card .thumb{transition:none}.card:hover{transform:none}}

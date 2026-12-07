@@ -65,33 +65,29 @@
       <p>팝업과 시승에서 직접 확인할 수 있는 네 가지입니다.</p>
     </div>
     <div class="cards">
-      <article class="card">
+      <article class="card" tabindex="0">
         <img class="thumb" src="assets/card-battery.jpg" width="1200" height="800" loading="lazy" alt="BYD 블레이드 배터리">
         <span class="step">01</span><h3>안심하고</h3>
         <p class="q">오래 타도 괜찮을까?</p>
-        <p>BYD 블레이드 배터리를 영상과 실물로 확인합니다.</p>
-        <p class="note">BYD코리아 보증 케어: 구동 배터리 8년 또는 16만 km 중 먼저 도달 시점까지 SOH 70% 이상 (2026-12-02 확인). SEALION 6 DM-i 적용 조건은 확인 중입니다.</p>
+        <div class="more"><div><p>BYD 블레이드 배터리를 영상과 실물로 확인합니다.</p><p class="note">BYD코리아 보증 케어: 구동 배터리 8년 또는 16만 km 중 먼저 도달 시점까지 SOH 70% 이상 (2026-12-02 확인). SEALION 6 DM-i 적용 조건은 확인 중입니다.</p></div></div>
       </article>
-      <article class="card">
+      <article class="card" tabindex="0">
         <img class="thumb" src="assets/card-space.jpg" width="1200" height="800" loading="lazy" alt="SEALION 6 DM-i 뒷모습과 테일게이트">
         <span class="step">02</span><h3>타 보고</h3>
         <p class="q">우리 아이 자리는 넉넉할까?</p>
-        <p>카시트를 직접 달아 보고 트렁크에 짐을 실어 봅니다.</p>
-        <p class="note">전장 4,775mm · 축거 2,765mm · 2열 폴딩 시 적재 공간 최대 1,440L (공식 홈페이지 기재값)</p>
+        <div class="more"><div><p>카시트를 직접 달아 보고 트렁크에 짐을 실어 봅니다.</p><p class="note">전장 4,775mm · 축거 2,765mm · 2열 폴딩 시 적재 공간 최대 1,440L (공식 홈페이지 기재값)</p></div></div>
       </article>
-      <article class="card">
+      <article class="card" tabindex="0">
         <img class="thumb" src="assets/card-quiet.jpg" width="1200" height="800" loading="lazy" alt="카시트에서 잠든 아이">
         <span class="step">03</span><h3>느끼고</h3>
         <p class="q">아이가 자는데 시끄럽지 않을까?</p>
-        <p>문을 닫고 밖에서 부르는 소리를 차 안팎의 dB로 비교합니다.</p>
-        <p class="note">팝업 체험은 정차 상태의 차음 비교이며, 주행 소음 측정이 아닙니다.</p>
+        <div class="more"><div><p>문을 닫고 밖에서 부르는 소리를 차 안팎의 dB로 비교합니다.</p><p class="note">팝업 체험은 정차 상태의 차음 비교이며, 주행 소음 측정이 아닙니다.</p></div></div>
       </article>
-      <article class="card">
+      <article class="card" tabindex="0">
         <img class="thumb" src="assets/card-cost.jpg" width="1200" height="800" loading="lazy" alt="충전 케이블을 연결한 충전구">
         <span class="step">04</span><h3>선택한다</h3>
         <p class="q">유지비는 얼마나 들까?</p>
-        <p>월 주행거리와 충전 여부를 넣어 ‘우리 가족 유지비 안내서’를 받아 봅니다.</p>
-        <p class="note">계산 결과는 입력값에 따른 추정치입니다.</p>
+        <div class="more"><div><p>월 주행거리와 충전 여부를 넣어 ‘우리 가족 유지비 안내서’를 받아 봅니다.</p><p class="note">계산 결과는 입력값에 따른 추정치입니다.</p></div></div>
       </article>
     </div>
   </div>
@@ -103,7 +99,10 @@
       <h2>첫 시승을 가볍게</h2>
       <p>시승에서 구매까지 이어질 때의 혜택입니다.</p>
     </div>
-    <img class="family" src="assets/family.jpg" width="1661" height="624" loading="lazy" alt="노을 아래에서 아이를 안아 올리는 가족">
+    <div class="family-wrap">
+      <img class="family" src="assets/family.jpg" width="1672" height="941" loading="lazy" alt="노을 아래에서 아이를 안아 올리는 가족과 BYD SEALION 6 DM-i">
+      <p class="family-cap">첫 시승은, 우리 동네에서</p>
+    </div>
     <div class="offers">
       <article class="offer"><span class="tag">첫 시승 오퍼</span><h3>집 앞 방문 시승</h3><p>전시장에 가기 어려운 가족을 위해, 익숙한 동네 길에서 타 봅니다.</p></article>
       <article class="offer"><span class="tag">첫 시승 오퍼</span><h3>아이와 함께하는 드라이브 키트</h3><p>아이와 보내는 시승 시간을 위한 준비물입니다.</p></article>
@@ -187,6 +186,43 @@
       if (x.isIntersecting) { run(x.target); o.unobserve(x.target); }
     }), { threshold: 0.6 });
     els.forEach(el => o.observe(el));
+  })();
+</script>
+<script>
+  // 가족 사진 구간: 사진 패럴랙스, 문구·카드 순차 등장
+  (function () {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    const wrap = document.querySelector('.family-wrap');
+    const img = wrap.querySelector('.family');
+    const items = [wrap.querySelector('.family-cap'), ...document.querySelectorAll('.offer')];
+    document.documentElement.classList.add('js-fx');
+    items.forEach(el => el.classList.add('pre'));
+
+    const narrow = matchMedia('(max-width:640px)');
+    // 화면에 들어오면 올라오며 나타나고, 벗어나면 다시 사라진다 (반복)
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      const el = x.target;
+      if (x.isIntersecting) {
+        const i = items.indexOf(el);
+        el.style.transitionDelay = narrow.matches ? '0s' : Math.max(0, i - 1) * 0.06 + 's';
+        el.classList.add('in');
+      } else {
+        el.style.transitionDelay = '0s';
+        el.classList.remove('in');
+      }
+    }), { threshold: 0.05, rootMargin: '0px 0px 8% 0px' });
+    items.forEach(el => io.observe(el));
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = wrap.getBoundingClientRect(), vh = innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); // 0~1
+      img.style.transform = 'translateY(' + ((p - .5) * -6).toFixed(2) + '%) scale(' + (1.08 + (.5 - Math.abs(p - .5)) * .04).toFixed(3) + ')';
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   })();
 </script>
 </body>

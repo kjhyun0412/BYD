@@ -219,6 +219,11 @@
   <a class="btn" href="popup.html">팝업 신청</a>
 </div>
 
+<script src="https://cdn.amplitude.com/script/59c45013c4f0f1033e677f0520110b13.js"></script>
+<script>
+  // Amplitude 분석 (공개용 API 키만 사용). 페이지 조회·클릭·폼 입력을 자동 수집
+  if (window.amplitude) window.amplitude.init('59c45013c4f0f1033e677f0520110b13', { fetchRemoteConfig: true, autocapture: true });
+</script>
 <script src="js/common.js"></script>
 <script>
   // 첫 화면 움직임 멈춤/재생

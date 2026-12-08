@@ -20,7 +20,7 @@
   <h1>시승 신청</h1>
   <div class="stepbar">
     <strong class="en">BYD SEALION 6 DM-i</strong>
-    <ol><li>1. 시승 모델</li><li>2. 시승 방식</li><li>3. 정보 입력</li><li>4. 서비스 이용 동의</li></ol>
+    <ol><li>1. 시승 선택</li><li>2. 정보 입력·동의</li></ol>
   </div>
 
   <form id="apply" novalidate>
@@ -30,10 +30,8 @@
         <label class="choice"><input type="radio" name="model" value="SEALION 6 DM-i" required checked data-msg="모델을 선택해 주세요."><b class="en">SEALION 6 DM-i</b><span>3,750만 원</span></label>
         <label class="choice"><input type="radio" name="model" value="SEALION 6 DM-i AWD"><b class="en">SEALION 6 DM-i AWD</b><span>4,190만 원</span></label>
       </div>
-    </fieldset>
 
-    <fieldset class="panel" style="border:0">
-      <h2>어디에서 타 보시겠어요?</h2>
+      <h2 style="margin-top:36px">어디에서 타 보시겠어요?</h2>
       <div class="choices">
         <label class="choice"><input type="radio" name="method" value="집 앞 방문 시승" required data-msg="시승 방식을 선택해 주세요."><b>집 앞 방문 시승</b><span>익숙한 동네 길에서 (가능 지역 확정 전)</span></label>
         <label class="choice"><input type="radio" name="method" value="전시장 시승"><b>전시장 시승</b><span>가까운 BYD Auto 전시장에서</span></label>
@@ -48,6 +46,12 @@
         <div class="scroll" id="shops"></div>
         <p style="font-size:12px;color:var(--sub);margin-top:8px">공식 홈페이지 전시장 목록 중 일부를 예시로 넣었습니다 (2026-12-03 확인).</p>
       </div>
+
+      <h2 style="margin-top:36px">언제가 좋으세요?</h2>
+      <div class="row">
+        <div class="field"><label for="date">희망 날짜 *</label><input id="date" name="date" type="date" required data-msg="내일 이후의 희망 날짜를 선택해 주세요."></div>
+        <div class="field"><label for="time">희망 시간대 *</label><select id="time" name="time" required data-msg="희망 시간대를 선택해 주세요."><option value="">선택</option><option>오전 (10–12시)</option><option>오후 (13–17시)</option><option>저녁 (17–19시)</option></select></div>
+      </div>
     </fieldset>
 
     <fieldset class="panel" style="border:0">
@@ -57,16 +61,10 @@
         <div class="field"><label for="name">이름 *</label><input id="name" name="name" autocomplete="off" required data-msg="이름을 입력해 주세요."></div>
         <div class="field"><label for="phone">휴대전화 번호 *</label><input id="phone" name="phone" type="tel" autocomplete="off" inputmode="numeric" placeholder="010-0000-0000" pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" required data-msg="휴대전화 번호를 확인해 주세요."></div>
       </div>
-      <div class="row">
-        <div class="field"><label for="date">희망 날짜 *</label><input id="date" name="date" type="date" required data-msg="내일 이후의 희망 날짜를 선택해 주세요."></div>
-        <div class="field"><label for="time">희망 시간대 *</label><select id="time" name="time" required data-msg="희망 시간대를 선택해 주세요."><option value="">선택</option><option>오전 (10–12시)</option><option>오후 (13–17시)</option><option>저녁 (17–19시)</option></select></div>
-      </div>
       <label class="check"><input type="checkbox" name="license" required data-msg="운전면허 보유 여부를 확인해 주세요."><span>운전면허를 보유하고 있습니다. *</span></label>
       <label class="check"><input type="checkbox" name="seat"><span>아이와 함께 타며, 카시트 장착을 원합니다.</span></label>
-    </fieldset>
 
-    <fieldset class="panel" style="border:0">
-      <h2>서비스 이용 동의</h2>
+      <h2 style="margin-top:36px">서비스 이용 동의</h2>
       <div class="box">수집 항목: 이름, 휴대전화 번호, 희망 일정·장소 / 목적: 시승 일정 안내 / 보유 기간: 확정 전<br>※ 시안의 예시 문구이며 실제 동의서가 아닙니다.</div>
       <label class="check"><input type="checkbox" name="agree" required data-msg="필수 동의 항목을 확인해 주세요."><span>[필수] 개인정보 수집 및 이용에 동의합니다.</span></label>
       <label class="check"><input type="checkbox" name="news"><span>[선택] 혜택과 소식 수신에 동의합니다.</span></label>

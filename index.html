@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/style.css?v=83">
+<link rel="stylesheet" href="css/style.css?v=85">
 </head>
 <body class="full">
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
@@ -216,10 +216,22 @@
 
 <div class="bottombar" id="bar">
   <a class="btn dark" href="test-drive.html">시승 신청</a>
-  <a class="btn" href="popup.html">팝업 신청</a>
 </div>
 
+<!-- 스크롤을 따라오는 시승 신청 버튼 -->
+<a class="float" id="float" href="test-drive.html">시승<br>신청</a>
+
 <script src="js/common.js"></script>
+<script>
+  // 따라오는 버튼: 첫 화면을 지나면 나타남
+  (function () {
+    const btn = document.getElementById('float'), hero = document.getElementById('hero');
+    const upd = () => btn.classList.toggle('show', hero.getBoundingClientRect().bottom < innerHeight * 0.4);
+    addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+  })();
+</script>
 <script>
   // 첫 화면 움직임 멈춤/재생
   // 첫 화면 높이 = 화면 높이 - 안내줄 높이 (히어로 아래로 흰색이 보이지 않게)

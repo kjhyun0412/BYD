@@ -842,3 +842,10 @@ section.gray{background:var(--bg)}
   #buyScene.live .stage{padding-top:82px;padding-bottom:clamp(14px,2.6vh,32px);justify-content:center}
   #buyScene.live .slides{max-width:calc((100svh - 300px) * 1.5 + 16px)}
 }
+
+/* 스크롤을 따라오는 시승 신청 버튼 */
+.float{position:fixed;right:24px;bottom:28px;z-index:45;display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px;font-weight:700;line-height:1.35;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility .25s}
+.float.show{opacity:1;visibility:visible;transform:none}
+.float.show:hover{transform:translateY(-3px)}
+/* 모바일은 하단 신청 바가 따라오므로 숨김 */
+@media(max-width:640px){.float{display:none}}

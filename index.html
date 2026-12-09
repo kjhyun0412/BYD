@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/style.css?v=111">
+<link rel="stylesheet" href="css/style.css?v=113">
 </head>
 <body class="full">
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
@@ -43,6 +43,22 @@
             <img class="wheel rear" src="assets/drive/wheel.png?v=4" alt="">
             <img class="cap front" src="assets/drive/cap.png" alt="">
             <img class="cap rear" src="assets/drive/cap.png" alt="">
+            <!-- 켜진 헤드라이트: 빛줄기 · 렌즈 · 주간주행등 (car.png 좌표 기준) -->
+            <svg class="lamp" viewBox="0 0 1600 585">
+              <defs>
+                <linearGradient id="lampCone" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e6f1ff" stop-opacity=".6"/><stop offset=".35" stop-color="#bcd6ff" stop-opacity=".22"/><stop offset="1" stop-color="#bcd6ff" stop-opacity="0"/></linearGradient>
+                <radialGradient id="lampHalo"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#cfe3ff" stop-opacity=".55"/><stop offset="1" stop-color="#9cc2ff" stop-opacity="0"/></radialGradient>
+                <filter id="lampBlurXL" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="22"/></filter>
+                <filter id="lampBlur" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="13"/></filter>
+                <filter id="lampBlurS" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="4"/></filter>
+              </defs>
+              <path class="cone" d="M62 252 L-620 205 L-620 470 L70 280 Z" fill="url(#lampCone)" filter="url(#lampBlurXL)"/>
+              <ellipse class="pool" cx="-300" cy="528" rx="330" ry="34" fill="url(#lampHalo)" opacity=".5" filter="url(#lampBlurXL)"/>
+              <path d="M42 274 54 261 75 248 105 236 140 232 176 233 150 256 118 268 76 272Z" fill="#dcebff" opacity=".8" filter="url(#lampBlurS)"/>
+              <ellipse cx="96" cy="255" rx="165" ry="92" fill="url(#lampHalo)" filter="url(#lampBlur)"/>
+              <ellipse cx="106" cy="255" rx="30" ry="11" fill="#fff" filter="url(#lampBlurS)"/>
+              <path d="M52 286 Q82 284 114 277" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+            </svg>
           </div>
         </div>
       </div>

@@ -928,3 +928,8 @@ body a.pop-cta.pop-cta:hover{background:#2f4bb3;border-color:#2f4bb3;color:#fff}
 .gift-title p{margin-top:6px}
 .perks.gift .photos{height:auto;aspect-ratio:4/3}
 #gifts{margin-bottom:36px}
+
+/* 첫 시승 혜택: B·Y·D 영문 한 줄 */
+.benefits li p.byd-line{margin:0 0 6px;font-size:17px;line-height:1.4;font-weight:400;letter-spacing:.06em;color:var(--gray)}
+.benefits li p.byd-line em{font-style:normal;font-weight:700;color:var(--dmi)}
+.benefits li p.byd-line+h4{margin-top:0}

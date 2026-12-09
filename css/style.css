@@ -922,3 +922,9 @@ body a.pop-cta.pop-cta:hover{background:#2f4bb3;border-color:#2f4bb3;color:#fff}
   .perk b{font-size:14px}
   .perks{gap:8px}
 }
+
+/* 팝업 신청 화면: 방문 선물 */
+.gift-title{margin-bottom:16px;text-align:center}
+.gift-title p{margin-top:6px}
+.perks.gift .photos{height:auto;aspect-ratio:4/3}
+#gifts{margin-bottom:36px}

@@ -7,7 +7,7 @@
 <title>[학습용 시안] 팝업 예약 · BYD 패밀리 팝업</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=108">
 </head>
 <body>
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
@@ -30,6 +30,20 @@
 </div>
 
 <main class="page">
+  <div id="gifts">
+    <div class="gift-title"><h2>팝업 방문 선물</h2><p>팝업을 방문하신 분께 모두 드립니다.</p></div>
+    <div class="perks gift">
+      <div class="perk">
+        <div class="photos"><img src="assets/gift-wipes.jpg" width="1000" height="750" alt="BYD 로고가 들어간 물티슈"></div>
+        <p><small>아이 손 닦을 때</small><b>BYD 물티슈</b></p>
+      </div>
+      <div class="perk">
+        <div class="photos"><img src="assets/gift-ecobag.jpg" width="1000" height="750" alt="BYD 로고가 들어간 에코백"></div>
+        <p><small>아이 짐 담을 때</small><b>BYD 에코백</b></p>
+      </div>
+    </div>
+  </div>
+
   <form id="apply" novalidate>
     <fieldset class="panel" style="border:0">
       <h2>예약자 정보를 입력해 주세요</h2>
@@ -108,11 +122,11 @@
 </script>
 <script src="js/common.js"></script>
 <script>
-  initSteps({ onDone: d => [
+  initSteps({ onDone: d => (document.querySelector('#gifts').hidden = true, [
     ['예약자', d.get('name')],
     ['연락처', d.get('phone')],
     ['안내 방법', '일정 확정 후 문자 안내'],
-  ] });
+  ]) });
 </script>
 </body>
 </html>

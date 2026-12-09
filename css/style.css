@@ -843,9 +843,82 @@ section.gray{background:var(--bg)}
   #buyScene.live .slides{max-width:calc((100svh - 300px) * 1.5 + 16px)}
 }
 
-/* 스크롤을 따라오는 시승 신청 버튼 */
-.float{position:fixed;right:24px;bottom:28px;z-index:45;display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px;font-weight:700;line-height:1.35;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility .25s}
+/* 스크롤을 따라오는 팝업·시승 신청 버튼 */
+.float{position:fixed;right:24px;bottom:28px;z-index:45;display:flex;flex-direction:column;gap:10px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .25s,transform .25s,visibility .25s}
 .float.show{opacity:1;visibility:visible;transform:none}
-.float.show:hover{transform:translateY(-3px)}
+.float a{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:15px;font-weight:700;line-height:1.35;text-align:center;transition:transform .2s}
+.float a.pop{background:#fff;color:var(--ink);border-color:var(--line)}
+.float a:hover{transform:translateY(-3px)}
 /* 모바일은 하단 신청 바가 따라오므로 숨김 */
 @media(max-width:640px){.float{display:none}}
+
+
+/* 팝업 신청 강조: 시승 신청(흰색·검정)과 구분되는 파란색 */
+body a.pop-cta.pop-cta{background:#3a5bd0;border-color:#3a5bd0;color:#fff}
+body a.pop-cta.pop-cta:hover{background:#2f4bb3;border-color:#2f4bb3;color:#fff}
+.subnav a.pop-cta{margin-left:4px}
+
+/* 따라오는 버튼: 시승 신청은 크게, 팝업 신청은 76px 유지 (가운데 맞춤) */
+.float{align-items:center}
+.float a:not(.pop){width:118px;height:118px;font-size:21px}
+
+/* 걱정 카드: B·Y·D 연출 (카드 영역 크기, 흰 글자 → 파란 글자) */
+.card h3 em{color:var(--dmi)}
+.cards.byd.anim:not(.told) h3 em{color:var(--ink)}
+.cards.byd{position:relative}
+.cards.byd.playing h3 em{visibility:hidden}
+.byd-veil{position:absolute;left:0;top:0;width:100%;z-index:5;touch-action:none}
+.byd-veil .bg{position:absolute;inset:0;opacity:0;background:radial-gradient(120% 90% at 50% 45%,#1b2a55,#07090f 75%)}
+.byd-veil .bl{position:absolute;opacity:0;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+.byd-veil .bl b{display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(90px,10vw,170px);line-height:1;color:#fff}
+.byd-veil .bl small{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-family:Montserrat,sans-serif;font-size:clamp(12px,1vw,15px);letter-spacing:.24em;text-transform:uppercase;color:#fff}
+@media(max-width:900px){
+  .byd-veil .bl b{font-size:84px}
+  .byd-veil .bl small{display:none}
+}
+
+/* 걱정에 대한 숫자 답 */
+.card p.ans{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;margin-top:12px;color:var(--ink);font-weight:700}
+.card p.ans span{flex-basis:100%;font-size:13px;font-weight:600;color:var(--gray)}
+.card p.ans b{font-family:Montserrat,sans-serif;font-size:clamp(22px,1.8vw,30px);line-height:1.3;font-variant-numeric:tabular-nums}
+.card p.ans i{font-style:normal;font-size:14px}
+.card p.ans small{font-size:12px;margin-left:6px;color:var(--gray);font-weight:600}
+.cards.byd.playing .ans{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .cards.byd.anim .card:not(.solved) .ans{opacity:0;transform:translateY(12px)}
+  .card .ans{transition:opacity .5s,transform .5s}
+}
+
+/* B·Y·D 충전 연출: 빈 글자에 전기가 차오르고, 배터리 게이지가 가득 참 */
+.byd-veil .fx{position:absolute;inset:0;overflow:hidden}
+.byd-veil .fx::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(120,160,255,.09) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(120,160,255,.09) 1px,transparent 1px) 0 0/44px 44px;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+.byd-veil .bl{z-index:1}
+.byd-veil .bl b{color:transparent;filter:drop-shadow(0 0 6px rgba(90,160,255,.5));background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14' viewBox='0 0 80 14'%3E%3Cpath fill='%2362b6ff' d='M0 7Q20 0 40 7T80 7V14H0Z'/%3E%3C/svg%3E"),linear-gradient(#62b6ff,#2f62e8);background-repeat:repeat-x,no-repeat;background-size:80px 14px,100% 100%;background-position:0 200%,0 200%;background-color:rgba(255,255,255,.2);-webkit-background-clip:text;background-clip:text}
+.byd-veil .bl b.solid{color:#fff;filter:none;background:none}
+.byd-veil .ring{position:absolute;width:300px;height:300px;opacity:0;border:2px solid #86b4ff;border-radius:50%;box-shadow:0 0 30px rgba(110,160,255,.7),inset 0 0 30px rgba(110,160,255,.5);transform:translate(-50%,-50%) scale(.2)}
+.byd-veil .charge{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;white-space:nowrap}
+.byd-veil .batt{position:relative;width:240px;height:36px;padding:4px;border:2px solid rgba(235,244,255,.9);border-radius:9px}
+.byd-veil .batt::after{content:"";position:absolute;left:100%;top:50%;width:7px;height:16px;margin:-8px 0 0 2px;border-radius:0 4px 4px 0;background:rgba(235,244,255,.9)}
+.byd-veil .batt i{display:block;height:100%;clip-path:inset(0 100% 0 0);background:repeating-linear-gradient(90deg,#62b6ff 0 19px,transparent 19px 23px)}
+.byd-veil .charge p{display:flex;align-items:center;gap:6px;color:#fff;font-size:15px;font-weight:700}
+.byd-veil .charge svg{width:18px;height:18px;fill:#ffd84d}
+.byd-veil .charge em{min-width:3.2em;font-style:normal;font-variant-numeric:tabular-nums}
+.byd-veil .charge.full .batt{box-shadow:0 0 24px rgba(110,180,255,.95)}
+@media(max-width:900px){.byd-veil .ring{width:150px;height:150px}.byd-veil .batt{width:200px}}
+
+/* 시승 신청 화면: 첫 시승 혜택 */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.perk{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.perk .photos{display:flex;height:150px}
+.perk img{flex:1;min-width:0;width:100%;height:100%;object-fit:cover}
+.perk p{padding:12px 16px}
+.perk small{display:block;font-size:12px;font-weight:600;color:var(--dmi)}
+.perk b{display:block;color:var(--ink);font-size:17px;word-break:keep-all}
+.perks-note{margin:8px 0 28px;font-size:12px;color:var(--sub)}
+@media(max-width:600px){
+  .perk .photos{height:84px}
+  .perk p{padding:8px 10px}
+  .perk small{font-size:11px}
+  .perk b{font-size:14px}
+  .perks{gap:8px}
+}

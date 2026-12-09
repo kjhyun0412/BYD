@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="css/style.css?v=85">
+<link rel="stylesheet" href="css/style.css?v=106">
 </head>
 <body class="full">
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
@@ -19,7 +19,7 @@
   <a class="m1" href="#worry">팝업 체험</a>
   <a href="#offer-drive">첫 시승 오퍼</a>
   <a href="#offer-buy">첫 구매 오퍼</a>
-  <a class="hide-m" href="popup.html">팝업 신청</a>
+  <a class="hide-m pop-cta" href="popup.html">팝업 신청</a>
   <a class="cta hide-m" href="test-drive.html">시승 신청</a>
 </nav>
 
@@ -55,7 +55,7 @@
       <p class="lead">가족을 위한 새로운 선택, 직접 경험하고 여유롭게.</p>
       <div class="btns">
         <a class="btn white" href="test-drive.html">시승 신청</a>
-        <a class="btn light" href="popup.html">팝업 신청</a>
+        <a class="btn light pop-cta" href="popup.html">팝업 신청</a>
       </div>
       <small>* 게재된 설명 및 이미지는 실제 판매 모델과 차이가 있을 수 있습니다. 첫 화면은 합성 연출 이미지이며 실제 주행 영상이 아닙니다.</small>
     </div>
@@ -89,7 +89,8 @@
         <div class="pic"><img class="thumb" src="assets/card-battery.jpg" width="1200" height="800" loading="lazy" alt="BYD 블레이드 배터리"></div>
         <div class="over">
           <span class="step">01</span><h3><span class="en" lang="en"><em>B</em>attery</span><small>안심하고</small></h3>
-          <p class="q">오래 타도 괜찮을까?</p>
+          <p class="q"><span>오래 타도 괜찮을까?</span></p>
+          <p class="ans"><span>구동 배터리 보증</span><b data-to="8">8</b><i>년</i><small>또는</small><b data-to="16">16</b><i>만 km</i></p>
           <div class="more"><div>
             <p>BYD 블레이드 배터리를 영상과 실물로 확인합니다.</p>
             <p class="note">BYD코리아 보증 케어: 구동 배터리 8년 또는 16만 km 중 먼저 도달 시점까지 SOH 70% 이상</p>
@@ -100,10 +101,11 @@
         <div class="pic"><img class="thumb" src="assets/card-quiet.jpg" width="1200" height="800" loading="lazy" alt="카시트에서 잠든 아이"></div>
         <div class="over">
           <span class="step">02</span><h3><span class="en" lang="en"><em>Y</em>our Seat</span><small>타 보고 느끼고</small></h3>
-          <p class="q">우리 아이 자리는 넉넉하고 조용할까?</p>
+          <p class="q"><span>우리 아이 자리는 넉넉하고 조용할까?</span></p>
+          <p class="ans"><span>넉넉한 축거</span><b data-to="2765">2,765</b><i>mm</i></p>
           <div class="more"><div>
             <p>카시트를 달아 보고, 문을 닫아 차 안팎의 소리를 dB로 비교합니다.</p>
-            <p class="note">전장 4,775mm · 축거 2,765mm · 2열 폴딩 시 적재 공간 최대 1,440L<br>팝업 체험은 정차 상태의 차음 비교이며, 주행 소음 측정이 아닙니다.</p>
+            <p class="note">전장 4,775mm · 축거 2,765mm · 2열 폴딩 시 적재 공간 최대 1,440L</p>
           </div></div>
         </div>
       </article>
@@ -111,7 +113,8 @@
         <div class="pic"><img class="thumb" src="assets/card-cost.jpg" width="1200" height="800" loading="lazy" alt="충전 케이블을 연결한 충전구"></div>
         <div class="over">
           <span class="step">03</span><h3><span class="en" lang="en"><em>D</em>aily Drive</span><small>선택한다</small></h3>
-          <p class="q">유지비는 얼마나 들까?</p>
+          <p class="q"><span>유지비는 얼마나 들까?</span></p>
+          <p class="ans"><span>휘발유 복합 연비</span><b data-to="15.2" data-dec="1">15.2</b><i>km/L</i></p>
           <div class="more"><div>
             <p>월 주행거리와 충전 여부를 넣어 ‘우리 가족 유지비 안내서’를 받아 봅니다.</p>
             <p class="note">계산 결과는 입력값에 따른 추정치입니다.</p>
@@ -201,7 +204,7 @@
     </div>
     <div class="btns center">
       <a class="btn white" href="test-drive.html">시승 신청</a>
-      <a class="btn light" href="popup.html#reserve">팝업 신청</a>
+      <a class="btn light pop-cta" href="popup.html#reserve">팝업 신청</a>
     </div>
   </div>
 </section>
@@ -218,8 +221,11 @@
   <a class="btn dark" href="test-drive.html">시승 신청</a>
 </div>
 
-<!-- 스크롤을 따라오는 시승 신청 버튼 -->
-<a class="float" id="float" href="test-drive.html">시승<br>신청</a>
+<!-- 스크롤을 따라오는 팝업·시승 신청 버튼 -->
+<div class="float" id="float">
+  <a class="pop pop-cta" href="popup.html">팝업<br>신청</a>
+  <a href="test-drive.html">시승<br>신청</a>
+</div>
 
 <script src="https://cdn.amplitude.com/script/59c45013c4f0f1033e677f0520110b13.js"></script>
 <script>
@@ -227,6 +233,188 @@
   if (window.amplitude) window.amplitude.init('59c45013c4f0f1033e677f0520110b13', { fetchRemoteConfig: true, autocapture: true });
 </script>
 <script src="js/common.js"></script>
+<script>
+  // 걱정 카드: 큰 B·Y·D 등장 → 카드 제목 자리로 이동 → 걱정에 숫자로 답하기 (한 번만 재생)
+  (function () {
+    const box = document.querySelector('.cards.byd');
+    if (!box || matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window) || !box.animate) return;
+    const cards = [...box.querySelectorAll('.card')];
+    const words = ['Battery', 'Your Seat', 'Daily Drive'];
+    box.classList.add('anim');
+
+    const fmt = (el, v) => {
+      const d = +(el.dataset.dec || 0);
+      return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    };
+    const solve = (card, delay) => setTimeout(() => {
+      card.classList.add('solved');
+      const nums = [...card.querySelectorAll('.ans b')], t0 = performance.now();
+      const set = r => nums.forEach(el => el.textContent = fmt(el, +el.dataset.to * r));
+      const step = now => {
+        const p = Math.max(0, Math.min((now - t0) / 1300, 1));
+        set(1 - Math.pow(1 - p, 3));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      set(0);
+      requestAnimationFrame(step);
+      setTimeout(() => set(1), 1500);
+    }, delay);
+
+    // 숫자 답은 연출이 끝난 뒤, 각 카드의 답 자리가 보일 때 올라간다
+    let veil = null, hold = null, timers = [], done = false;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const isRow = () => cards[1].offsetTop < cards[0].offsetTop + 10;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      removeEventListener('scroll', check);
+      if (hold !== null) unlock();
+      if (veil) veil.remove();
+      box.classList.remove('playing');
+      box.classList.add('told');
+      const row = isRow();
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const card = e.target.closest('.card');
+        solve(card, 200 + (row ? cards.indexOf(card) * 350 : 0));
+      }), { threshold: 1 });
+      cards.forEach(c => io.observe(c.querySelector('.ans')));
+    };
+
+    // 연출하는 약 3.5초 동안만 스크롤 고정 (Esc 키로는 바로 해제)
+    const stop = e => e.preventDefault();
+    const keys = e => {
+      if (e.key === 'Escape') finish();
+      else if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) e.preventDefault();
+    };
+    const keep = () => { if (Math.abs(scrollY - hold) > 1) scrollTo({ top: hold, behavior: 'instant' }); };
+    function unlock() {
+      hold = null;
+      removeEventListener('wheel', stop);
+      removeEventListener('touchmove', stop);
+      removeEventListener('keydown', keys);
+      removeEventListener('scroll', keep);
+    }
+
+    const play = () => {
+      veil = document.createElement('div');
+      veil.className = 'byd-veil';
+      veil.innerHTML = '<i class="bg" aria-hidden="true"></i>' +
+        '<div class="fx" aria-hidden="true"><i class="ring"></i><i class="ring"></i><i class="ring"></i>' +
+        '<div class="charge"><div class="batt"><i></i></div><p><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><span>충전 중</span><em>0%</em></p></div></div>' + ['B', 'Y', 'D'].map((c, k) =>
+        `<div class="bl" aria-hidden="true"><b>${c}</b><small>${words[k]}</small></div>`).join('');
+      box.append(veil);
+      box.classList.add('playing');
+
+      // 남색 막은 카드 영역 크기. 그 영역이 화면 가운데에 오도록 위치를 맞춘다
+      const row = isRow();
+      const area = row ? Math.max(...cards.map(c => c.offsetHeight)) : cards[0].offsetHeight;
+      veil.style.height = area + 'px';
+      const gap = Math.max((innerHeight - area) / 2, Math.min(90, innerHeight - area - 8));
+      hold = Math.round(scrollY + box.getBoundingClientRect().top - gap);
+      addEventListener('wheel', stop, { passive: false });
+      addEventListener('touchmove', stop, { passive: false });
+      addEventListener('keydown', keys);
+      veil.querySelector('.bg').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'both' });
+      later(() => { scrollTo({ top: hold, behavior: 'instant' }); addEventListener('scroll', keep); }, 260);
+
+      // 카드 영역 한가운데에 비어 있는 B · Y · D
+      const letters = [...veil.querySelectorAll('.bl')];
+      const size = parseFloat(getComputedStyle(letters[0].querySelector('b')).fontSize);
+      const q = s => veil.querySelector(s);
+      const rings = [...veil.querySelectorAll('.ring')];
+      const start = 350, each = 520, step = 280, full = start + step * 2 + each;
+
+      // 글자 안에 파란 전기가 아래에서부터 물결치며 차오른다 (B → Y → D)
+      const level = (y, x) => `${x}px ${y - 13}px, 0px ${y}px`;
+      letters.forEach((l, k) => {
+        const x = row ? cards[k].offsetLeft + cards[k].offsetWidth / 2 : box.clientWidth * (k + 1) / 4;
+        l.style.left = rings[k].style.left = x + 'px';
+        l.style.top = rings[k].style.top = area / 2 + 'px';
+        l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, delay: 100, fill: 'both' });
+        l.querySelector('b').animate([
+          { backgroundPosition: level(size * .9, 0) },
+          { backgroundPosition: level(size * .08, -240) }
+        ], { duration: each, delay: start + step * k, easing: 'ease-in-out', fill: 'both' });
+        // 가득 차면 세 글자가 함께 번쩍인다
+        l.querySelector('b').animate([
+          { filter: 'drop-shadow(0 0 6px rgba(90,160,255,.5))', transform: 'scale(1)' },
+          { filter: 'drop-shadow(0 0 40px rgba(170,220,255,1)) brightness(1.5)', transform: 'scale(1.14)', offset: .4 },
+          { filter: 'drop-shadow(0 0 18px rgba(110,170,255,.9))', transform: 'scale(1)' }
+        ], { duration: 380, delay: full });
+        rings[k].animate([
+          { opacity: .9, transform: 'translate(-50%,-50%) scale(.2)' },
+          { opacity: 0, transform: 'translate(-50%,-50%) scale(1.4)' }
+        ], { duration: 650, delay: full, easing: 'ease-out' });
+      });
+
+      // 배터리 게이지와 % 표시
+      const pct = q('.charge em'), label = q('.charge span');
+      q('.batt i').animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: full - start, delay: start, fill: 'both' });
+      later(() => {
+        const t0 = performance.now();
+        const tick = now => {
+          if (done || label.dataset.full) return;
+          pct.textContent = Math.round(Math.max(0, Math.min((now - t0) / (full - start), 1)) * 100) + '%';
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, start);
+      later(() => {
+        label.dataset.full = '1';
+        label.textContent = '충전 완료';
+        pct.textContent = '100%';
+        q('.charge').classList.add('full');
+      }, full);
+
+      // 파란 번쩍임 뒤에 글자가 하얗게 빛나며 잠시 머문다
+      const glow = '0 0 18px rgba(255,255,255,1), 0 0 48px rgba(255,255,255,.85)';
+      later(() => letters.forEach(l => {
+        const b = l.querySelector('b');
+        b.classList.add('solid');
+        b.animate([{ textShadow: '0 0 0 rgba(255,255,255,0)' }, { textShadow: glow }], { duration: 260, fill: 'forwards' });
+      }), full + 360);
+
+      // 흰 글자가 파랗게 바뀌며 각 카드 제목의 첫 글자 자리로 이동
+      later(() => {
+        letters.forEach((l, k) => {
+          const b = l.querySelector('b'), em = cards[k].querySelector('h3 em');
+          const from = b.getBoundingClientRect(), to = em.getBoundingClientRect();
+          const s = parseFloat(getComputedStyle(em).fontSize) / size;
+          const dx = (to.left + to.width / 2) - (from.left + from.width / 2), dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+          b.animate([
+            { transform: 'none', color: '#fff', textShadow: glow },
+            { color: '#fff', textShadow: glow, offset: .45 },
+            { transform: `translate(${dx}px,${dy}px) scale(${s})`, color: '#3550b0', textShadow: '0 0 0 rgba(255,255,255,0)' }
+          ], { duration: 950, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+          l.querySelector('small').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+        });
+        q('.fx').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
+        q('.bg').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, delay: 350, fill: 'forwards' });
+        later(finish, 1000);
+      }, full + 800);
+    };
+
+    // 위에서 내려오다 카드 구간에 닿으면 재생. 지나온 상태이거나 다른 메뉴로 건너뛰면 재생하지 않는다
+    let last = scrollY;
+    function check() {
+      const down = scrollY >= last;
+      last = scrollY;
+      if (veil || done) return;
+      const r = box.getBoundingClientRect();
+      if (r.top > innerHeight * 0.6) return;
+      removeEventListener('scroll', check);
+      if (!down || r.top < -innerHeight * 0.25) finish(); else play();
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      if (a.getAttribute('href') !== '#worry') a.addEventListener('click', finish);
+    });
+    addEventListener('scroll', check, { passive: true });
+    check();
+  })();
+</script>
 <script>
   // 따라오는 버튼: 첫 화면을 지나면 나타남
   (function () {

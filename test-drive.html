@@ -7,7 +7,7 @@
 <title>[학습용 시안] 시승 신청 · BYD SEALION 6 DM-i</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=105">
 </head>
 <body>
 <div class="notice">학습용 시안 · BYD코리아 공식 페이지가 아닙니다 · 입력한 정보는 저장되거나 전송되지 않습니다</div>
@@ -18,6 +18,19 @@
 
 <main class="page">
   <h1>시승 신청</h1>
+  <div id="perks">
+    <div class="perks">
+      <div class="perk">
+        <div class="photos"><img src="assets/offer-home.jpg?v=9" alt="집 앞에 도착한 BYD SEALION 6 DM-i"></div>
+        <p><small>첫 시승 혜택 1</small><b>집 앞 방문 시승</b></p>
+      </div>
+      <div class="perk">
+        <div class="photos"><img src="assets/gift-umbrella.jpg?v=2" alt="BYD 로고가 들어간 검은색 우산"><img src="assets/gift-blanket.jpg?v=3" alt="BYD 로고가 들어간 담요"></div>
+        <p><small>첫 시승 혜택 2</small><b>우산 · 담요 증정</b></p>
+      </div>
+    </div>
+    <p class="perks-note">* 혜택의 대상·지역·수량·조건은 확정 전이며, 이미지는 합성한 시안입니다.</p>
+  </div>
   <div class="stepbar">
     <strong class="en">BYD SEALION 6 DM-i</strong>
     <ol><li>1. 시승 선택</li><li>2. 정보 입력·동의</li></ol>
@@ -109,13 +122,13 @@
     document.querySelector('#home').hidden = !home;
     document.querySelector('#showroom').hidden = home;
   }));
-  initSteps({ onDone: d => [
+  initSteps({ onDone: d => (document.querySelector('#perks').hidden = true, [
     ['모델', d.get('model')],
     ['방식', d.get('method')],
     ['장소', d.get('method').startsWith('집') ? d.get('area') : d.get('shop')],
     ['희망 일정', `${d.get('date')} ${d.get('time')}`],
     ['카시트', d.get('seat') ? '장착 요청' : '요청 안 함'],
-  ] });
+  ]) });
 </script>
 </body>
 </html>

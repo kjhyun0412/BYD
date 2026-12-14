@@ -24,17 +24,12 @@ function initSteps({ onDone }) {
     error.textContent = '';
   }
 
-  // 발표용: 비어 있거나 형식이 틀린 필수 항목은 예시 값으로 채우고 바로 넘어간다. 직접 입력한 값은 그대로 둔다.
-  const SAMPLE = { name: '홍길동', phone: '010-0000-0000', area: '서울 마포구' };
-  function fillBlanks() {
-    panels[at].querySelectorAll('input[required], select[required]').forEach(f => {
-      if (f.closest('[hidden]:not(.panel)') || f.checkValidity()) return;
-      if (f.type === 'radio' || f.type === 'checkbox') f.checked = true;
-      else if (f.type === 'date') f.value = f.min;
-      else if (f.tagName === 'SELECT') f.selectedIndex = 1;
-      else f.value = SAMPLE[f.name] || '예시';
-      f.dispatchEvent(new Event('change', { bubbles: true })); // 방식에 따라 열리는 입력란 반영
-    });
+  function check() {
+    const fields = [...panels[at].querySelectorAll('input, select')].filter(f => !f.closest('[hidden]:not(.panel)'));
+    for (const f of fields) {
+      if (!f.checkValidity()) { f.focus(); return f.dataset.msg || '필수 항목을 확인해 주세요.'; }
+    }
+    return '';
   }
 
   // 단계가 바뀌어도 페이지 맨 위가 아니라 신청란 위치에 머문다.
@@ -47,7 +42,8 @@ function initSteps({ onDone }) {
 
   form.addEventListener('submit', e => {
     e.preventDefault();
-    fillBlanks();
+    const msg = check();
+    if (msg) { error.textContent = msg; return; }
     if (at < panels.length - 1) { show(at + 1); keepAt(document.querySelector('.stepbar')); return; }
     const rows = onDone(new FormData(form));
     const list = document.querySelector('#done .summary');

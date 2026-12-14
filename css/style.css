@@ -226,7 +226,6 @@ section.gray{background:var(--bg)}
   .header nav{font-size:13px;gap:14px}
   section.block{padding:72px 0}
   .hero .wrap{padding-bottom:70px}
-  .hero.photo.filled{background-image:url("../assets/hero-mobile.jpg")!important}
   .family{aspect-ratio:7/4;object-fit:cover;object-position:64% 50%}
   .hero .btns .btn{flex:1;min-width:0}
   .subnav{margin:-27px 10px 0;padding:0 8px 0 14px;font-size:13px;overflow-x:auto}
